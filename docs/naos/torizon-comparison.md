@@ -54,14 +54,3 @@ Torizon OS and its development tools are free, and Torizon Cloud OTA is availabl
 | Software traceability and security maintenance | Provides component and version information, SBOMs, and vulnerability assessment records. Can incorporate application SBOMs supplied by users. | Provides system SBOMs and tools or services for vulnerability analysis and security updates. |
 
 NAOS uses A/B slots to protect system updates. Verify application data compatibility across versions and rollback behavior with the actual container workloads and product configuration.
-
-## 4. How NAOS Helps Products Meet EU Cyber Resilience Act (CRA) Requirements
-
-| Key CRA Requirement | NAOS Capabilities and Current Status |
-| --- | --- |
-| Secure design and secure defaults | Depending on the board model, production configurations can enable secure boot, disk encryption, and SSH certificate authentication. |
-| Document software components and provide a machine-readable SBOM | When SBOM generation is enabled, NAOS produces an SPDX SBOM and a version manifest for each firmware build. It can also incorporate SBOMs from application suppliers. [Build outputs](https://github.com/mixtile-rockchip/naos-base-system-build/blob/main/doc/build.md) |
-| Track and fix vulnerabilities during the support period | NAOS continuously tracks vulnerabilities and patches, identifies affected versions, integrates fixes, and validates them on hardware before release. The corresponding firmware's SPDX SBOM uses VEX to record assessed CVEs, including those fixed in that version. NAOS plans to provide at least five years of security maintenance. |
-| Distribute and install updates securely | NAOS supports signed OTA updates, device-side signature verification, and A/B system updates with rollback. |
-| Coordinate vulnerability disclosure and reporting | NAOS records affected system versions, versions containing fixes, and validation results to support vulnerability disclosure and reporting by equipment manufacturers. |
-| Assess product risks and support technical documentation and conformity assessment | NAOS can provide version manifests, SBOMs, and hardware validation records for end-product risk assessment and technical documentation. [European Commission guidance on CRA obligations for manufacturers](https://digital-strategy.ec.europa.eu/en/policies/cra-manufacturers) |
