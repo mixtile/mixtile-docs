@@ -218,9 +218,9 @@ The leading connector for system DEBUG.
 
 | **Pin #** | **Pin Name** | **Signal Description** | **Direction** | **Pin Type** |
 | --- | --- | --- | --- | --- |
-| 1 | UART_RX | UART Receive | Input | CMOS–3.3V |
+| 1 | GND | GND | – | Power |
 | 2 | UART_TX | UART Transmit | Output | CMOS–3.3V |
-| 3 | GND | GND | – | Power |
+| 3 | UART_RX | UART Receive | Input | CMOS–3.3V |
 
 Table 5. UART pin descriptions
 
