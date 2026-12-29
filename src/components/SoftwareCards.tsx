@@ -18,12 +18,18 @@ const SOFTWARE: Software[] = [
     icon: 'naos.svg',
     description: 'Alpine-based OS for RK3588 devices',
   },
+  {
+    href: '/ai-kit/',
+    label: 'Mixtile AI Kit',
+    icon: 'ai-kit.svg',
+    description: 'Run AI models on RK3568, RK3588 and RK1820',
+  },
 ];
 
 function SoftwareCard({href, label, icon, description}: Software): ReactNode {
   const src = useBaseUrl(`/img/software/${icon}`);
   return (
-    <article className={clsx(styles.productCardListItem, 'col col--12')}>
+    <article className={clsx(styles.productCardListItem, 'col col--6')}>
       <DocCardLayout
         item={{type: 'link', href, label}}
         href={href}
@@ -35,13 +41,6 @@ function SoftwareCard({href, label, icon, description}: Software): ReactNode {
   );
 }
 
-/**
- * Software list for the docs homepage.
- *
- * NAOS is an operating system, not a hardware product, so it gets its own
- * section rather than a card in the product grid. The layout matches the
- * product cards so the page keeps one visual language.
- */
 export default function SoftwareCards(): ReactNode {
   return (
     <section className="row">

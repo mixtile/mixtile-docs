@@ -9,6 +9,8 @@ These guides start from an Edge 2 that is already running Mixtile OS and connect
 
 ## AI on the NPU
 
+Use [Mixtile AI Kit](/ai-kit/) to try image classification on the RK3568 NPU in your browser or build the [native C and C++ examples](/ai-kit/native-sdk/).
+
 Edge 2 runs AI inference on the NPU built into its RK3568 SoC, with Rockchip's RKNN runtime.
 
 | Item | On Mixtile OS |
