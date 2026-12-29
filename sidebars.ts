@@ -10,6 +10,7 @@ const sidebars: SidebarsConfig = {
   core3588e: product('core-3588e'),
   core3568: product('core-3568'),
   naos: product('naos'),
+  aiKit: product('ai-kit'),
 };
 
 export default sidebars;

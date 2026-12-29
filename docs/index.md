@@ -5,7 +5,7 @@ slug: /
 
 # Mixtile Documentation
 
-Guides and references for Mixtile single-board computers, system-on-modules, clusters and operating systems.
+Guides and references for Mixtile single-board computers, system-on-modules, clusters, operating systems and AI development tools.
 
 <ProductCards />
 

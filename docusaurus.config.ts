@@ -232,6 +232,7 @@ const config: Config = {
           ],
         },
         {type: 'docSidebar', sidebarId: 'naos', label: 'NAOS', position: 'left'},
+        {type: 'docSidebar', sidebarId: 'aiKit', label: 'AI Kit', position: 'left'},
         {href: 'https://github.com/mixtile/mixtile-docs', label: 'GitHub', position: 'right'},
       ],
     },

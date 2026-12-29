@@ -9,6 +9,8 @@ Choose a guide for your task. To prepare a new Core 3588E, start with [Getting S
 
 ## AI
 
+Use [Mixtile AI Kit](/ai-kit/) to try image classification on the RK3588 NPU in your browser or build the [native C and C++ examples](/ai-kit/native-sdk/).
+
 Run AI workloads on the built-in RK3588 NPU. Start with the [AI Overview](/core-3588e/application-development/ai).
 
 ## Jetson Migration

@@ -287,3 +287,21 @@ html[class*="docs-doc-id-core-3588e/application-development/jetson-migration"] .
   .migration-value-table th:first-child { width: 30%; }
   .migration-value-table th:nth-child(2) { width: 20%; }
 }
+
+/* Keep chip columns aligned across the three application tables. */
+html[class~="docs-doc-id-ai-kit/applications/README"] .theme-doc-markdown table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 0.9rem;
+}
+
+html[class~="docs-doc-id-ai-kit/applications/README"] .theme-doc-markdown :is(th, td) {
+  padding: 0.45rem 0.65rem;
+  overflow-wrap: anywhere;
+}
+
+html[class~="docs-doc-id-ai-kit/applications/README"] .theme-doc-markdown th:first-child {
+  width: 52%;
+  text-align: left;
+}
