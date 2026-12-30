@@ -14,9 +14,7 @@ The image is intended for BSP development, hardware bring-up and system customiz
 
 ## Download
 
-The current Blade 3 release is [rk3588-mixtile-blade3-20260921](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases/tag/rk3588-mixtile-blade3-20260921). Download its image, about 1.2 GB:
-
-[focalcrest-image-bringup-rk3588-mixtile-blade3.rootfs-20260921094056.wic](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases/download/rk3588-mixtile-blade3-20260921/focalcrest-image-bringup-rk3588-mixtile-blade3.rootfs-20260921094056.wic)
+[focalcrest-image-base-rk3588-mixtile-blade3.wic](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases/latest/download/focalcrest-image-base-rk3588-mixtile-blade3.wic)
 
 ## Install
 
@@ -27,19 +25,22 @@ This procedure has not yet been verified with the Yocto image.
 ## First Boot
 
 :::danger
-The image logs `root` in without a password, both over SSH and on the serial console. Do not connect Blade 3 to an untrusted network while it runs this image.
+The image logs `root` in without a password over SSH and on the serial console, and USB ADB gives a shell without one. Do not connect Blade 3 to an untrusted network while it runs this image.
 :::
 
 You can reach the board in two ways:
 
 - **Serial console.** Connect to the [debug UART](/blade-3/hardware-usage/debug-uart) at 1500000 baud. `root` is logged in automatically.
-- **USB network link.** Connect **USB0/ADB** to your computer. The board appears as a USB network adapter at `192.168.7.1` and gives your computer an address by DHCP. Then run:
+- **USB ADB.** Install `adb` from [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). Connect **USB0/ADB**, the USB-C port next to the HDMI ports, to your computer, and power the board through **USB1/PD**. Then run:
 
   ```bash title="Host PC"
-  ssh root@192.168.7.1
+  adb devices
+  adb shell
   ```
 
-The image is smaller than the eMMC, and the root file system does not grow to fill it on first boot. To use the whole eMMC, extend the partition table and the root file system yourself.
+SSH is also enabled over Ethernet.
+
+On first boot, the image grows the root partition and file system to fill the eMMC.
 
 ## Build from Source
 
@@ -77,7 +78,7 @@ cd focalcrest-rockchip-yocto
 
 ### Configure the Blade 3 build
 
-Create a build directory for Blade 3 and set the machine. Without a directory name, `setup-env.sh` uses `build-az07`, and without the `MACHINE` line it builds for another board.
+Create a build directory for Blade 3 and set the machine. Without a directory name, `setup-env.sh` uses `build-edge2`, and without the `MACHINE` line it builds for Edge 2.
 
 ```bash title="Host PC"
 . ./setup-env.sh build-blade3
@@ -89,7 +90,7 @@ echo 'MACHINE = "rk3588-mixtile-blade3"' >> conf/auto.conf
 ### Build
 
 ```bash title="Host PC"
-bitbake focalcrest-image-bringup
+bitbake focalcrest-image-base
 ```
 
 ### Build output
@@ -97,7 +98,7 @@ bitbake focalcrest-image-bringup
 The disk image is written to `tmp/deploy/images/rk3588-mixtile-blade3/` in the build directory:
 
 ```text
-focalcrest-image-bringup-rk3588-mixtile-blade3.rootfs-<timestamp>.wic
+focalcrest-image-base-rk3588-mixtile-blade3.rootfs-<timestamp>.wic
 ```
 
 Install it as described in [Install](#install).
@@ -106,8 +107,4 @@ Install it as described in [Install](#install).
 A self-built image has the same debug settings as the release image, including the `root` login without a password. Review the image configuration before you connect a self-built image to an untrusted network.
 :::
 
-The Blade 3 support is in the `layers/meta-focalcrest/` layer. Its README in the [project repository](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto) describes the machine configuration and the image.
-
-## Known Limitations
-
-The project reports the following as validated on Blade 3: booting from the eMMC, PCIe Gen3 x4 with an NVMe SSD, both 2.5 Gigabit Ethernet ports, an Intel AX200 in the Mini PCIe socket, the Mali GPU and the NPU cores. Other interfaces, for example HDMI input, DisplayPort over USB-C and SATA drives, are not listed as validated.
+The Blade 3 support is in the `layers/meta-focalcrest/` layer. The [project README](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto) describes the layer, the image and the supported machines.

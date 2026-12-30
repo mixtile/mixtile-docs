@@ -11,7 +11,7 @@ Besides Mixtile OS, the following operating systems are available for Edge 2. Th
 | --- | --- | --- | --- |
 | [Home Assistant OS](./home-assistant-os.md) | Mixtile | Hardware support not fully verified | Home Assistant, built by Mixtile for Edge 2 from Home Assistant OS releases |
 | [OpenWrt](./openwrt.md) | Mixtile | Hardware support not fully verified | Router and network appliance system, built by Mixtile from OpenWrt releases |
-| [Yocto](./yocto.md) | Mixtile | Bring-up image | Yocto-based system image with a mainline kernel, for BSP work, hardware bring-up and system customization |
+| [Yocto](./yocto.md) | Mixtile | Base image | Yocto-based system image with a mainline kernel, for BSP work, hardware bring-up and system customization |
 | [Armbian](https://www.armbian.com/boards/mixtile-edge2) | Armbian community | Community-maintained | Debian and Ubuntu images from the Armbian project; downloads and instructions are on the Armbian site |
 
 To write any of these images to Edge 2, follow [Flashing an OS Image](/edge-2/getting-started/install-os). The OpenWrt and Yocto pages also describe how to build the system from source.

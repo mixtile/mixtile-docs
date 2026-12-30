@@ -35,7 +35,7 @@ For instructions, see [Flashing an OS Image](/core-3588e/getting-started/install
 
 | System | Maintained by | Get it |
 | --- | --- | --- |
-| Yocto | Mixtile | [Releases](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases?q=rk3588-mixtile-core3588e) |
+| Yocto | Mixtile | [Download WIC](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases/latest/download/focalcrest-image-base-rk3588-mixtile-core3588e.wic) |
 | Armbian | Armbian community | [Board&nbsp;page](https://www.armbian.com/boards/mixtile-core3588e) |
 
 ## Hardware Documents

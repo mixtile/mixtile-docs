@@ -14,9 +14,7 @@ The image is intended for BSP development, hardware bring-up and system customiz
 
 ## Download
 
-The current Core 3588E release is [rk3588-mixtile-core3588e-20260921](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases/tag/rk3588-mixtile-core3588e-20260921). Download its image, about 870 MB:
-
-[focalcrest-image-bringup-rk3588-mixtile-core3588e.rootfs-20260921094113.wic](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases/download/rk3588-mixtile-core3588e-20260921/focalcrest-image-bringup-rk3588-mixtile-core3588e.rootfs-20260921094113.wic)
+[focalcrest-image-base-rk3588-mixtile-core3588e.wic](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases/latest/download/focalcrest-image-base-rk3588-mixtile-core3588e.wic)
 
 ## Install
 
@@ -25,19 +23,22 @@ The `.wic` file is a complete, uncompressed disk image for the eMMC, with U-Boot
 ## First Boot
 
 :::danger
-The image logs `root` in without a password, both over SSH and on the serial console. Do not connect Core 3588E to an untrusted network while it runs this image.
+The image logs `root` in without a password over SSH and on the serial console, and USB ADB gives a shell without one. Do not connect Core 3588E to an untrusted network while it runs this image.
 :::
 
 You can reach the module in two ways:
 
 - **Serial console.** Connect to the [debug UART](/core-3588e/hardware-usage/debug-uart) at 1500000 baud. `root` is logged in automatically.
-- **USB network link.** Connect the carrier board's micro-USB port to your computer. The module appears as a USB network adapter at `192.168.7.1` and gives your computer an address by DHCP. Then run:
+- **USB ADB.** Install `adb` from [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). Connect the carrier board's flashing USB port to your computer. Then run:
 
   ```bash title="Host PC"
-  ssh root@192.168.7.1
+  adb devices
+  adb shell
   ```
 
-The image is smaller than the eMMC, and the root file system does not grow to fill it on first boot. To use the whole eMMC, extend the partition table and the root file system yourself.
+SSH is also enabled over Ethernet.
+
+On first boot, the image grows the root partition and file system to fill the eMMC.
 
 ## Build from Source
 
@@ -73,7 +74,7 @@ cd focalcrest-rockchip-yocto
 
 ### Configure the Core 3588E build
 
-Create a build directory for Core 3588E and set the machine. Without a directory name, `setup-env.sh` uses `build-az07`, and without the `MACHINE` line it builds for another board.
+Create a build directory for Core 3588E and set the machine. Without a directory name, `setup-env.sh` uses `build-edge2`, and without the `MACHINE` line it builds for Edge 2.
 
 ```bash title="Host PC"
 . ./setup-env.sh build-core3588e
@@ -85,7 +86,7 @@ echo 'MACHINE = "rk3588-mixtile-core3588e"' >> conf/auto.conf
 ### Build
 
 ```bash title="Host PC"
-bitbake focalcrest-image-bringup
+bitbake focalcrest-image-base
 ```
 
 ### Build output
@@ -93,7 +94,7 @@ bitbake focalcrest-image-bringup
 The disk image is written to `tmp/deploy/images/rk3588-mixtile-core3588e/` in the build directory:
 
 ```text
-focalcrest-image-bringup-rk3588-mixtile-core3588e.rootfs-<timestamp>.wic
+focalcrest-image-base-rk3588-mixtile-core3588e.rootfs-<timestamp>.wic
 ```
 
 Install it as described in [Install](#install).
@@ -102,8 +103,4 @@ Install it as described in [Install](#install).
 A self-built image has the same debug settings as the release image, including the `root` login without a password. Review the image configuration before you connect a self-built image to an untrusted network.
 :::
 
-The Core 3588E support is in the `layers/meta-focalcrest/` layer. Its README in the [project repository](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto) describes the machine configuration and the image.
-
-## Known Limitations
-
-The project reports the following as validated on Core 3588E: booting from the eMMC, a microSD card, PCIe Gen3 x4 with an NVMe SSD, the PCIe Gen2 x1 interface, Gigabit Ethernet, USB 2.0 and USB 3.0, HDMI output with audio, the Mali GPU, the NPU, the fan and the RTC. The MIPI CSI camera inputs, MIPI DSI, CAN and the SPI and I²S interfaces of the 40-pin header are not set up. The image has no Wi-Fi drivers, so a Wi-Fi card in the M.2 Key E socket is not usable.
+The Core 3588E support is in the `layers/meta-focalcrest/` layer. The [project README](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto) describes the layer, the image and the supported machines.

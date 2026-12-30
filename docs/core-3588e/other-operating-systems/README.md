@@ -9,7 +9,7 @@ Besides Mixtile OS, the following operating systems are available for Core 3588E
 
 | Operating system | Maintainer | Status | Description |
 | --- | --- | --- | --- |
-| [Yocto](./yocto.md) | Mixtile | Bring-up image | Yocto-based system image with a mainline kernel, for BSP work, hardware bring-up and system customization |
+| [Yocto](./yocto.md) | Mixtile | Base image | Yocto-based system image with a mainline kernel, for BSP work, hardware bring-up and system customization |
 | [Armbian](https://www.armbian.com/boards/mixtile-core3588e) | Armbian community | Community-maintained | Debian and Ubuntu images from the Armbian project; downloads and instructions are on the Armbian site |
 
 To write any of these images to Core 3588E, follow [Flashing an OS Image](/core-3588e/getting-started/install-os). The Yocto page also describes how to build the system from source.

@@ -14,7 +14,7 @@ The image is intended for BSP development, hardware bring-up and system customiz
 
 ## Download
 
-Edge 2 releases are listed on the [releases page](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases?q=rk3568-mixtile-edge2), with tags that start with `rk3568-mixtile-edge2-`. Open the newest one and download its image, named `focalcrest-image-bringup-rk3568-mixtile-edge2.rootfs-<timestamp>.wic`, about 900 MB.
+[focalcrest-image-base-rk3568-mixtile-edge2.wic](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto/releases/latest/download/focalcrest-image-base-rk3568-mixtile-edge2.wic)
 
 ## Install
 
@@ -25,17 +25,22 @@ This procedure has not yet been verified with the Yocto image.
 ## First Boot
 
 :::danger
-The image logs `root` in without a password, both over SSH and on the serial console. Do not connect Edge 2 to an untrusted network while it runs this image.
+The image logs `root` in without a password over SSH and on the serial console, and USB ADB gives a shell without one. Do not connect Edge 2 to an untrusted network while it runs this image.
 :::
 
 You can reach the board in two ways:
 
 - **Serial console.** Connect to the [debug UART](/edge-2/hardware-usage/debug-uart) at 1500000 baud. `root` is logged in automatically.
-- **USB network link.** Connect the **POWER** USB-C port to your computer, and power the board from the DC 12V jack. The board appears as a USB network adapter at `192.168.7.1` and gives your computer an address by DHCP. Then run:
+- **USB ADB.** Install `adb` from [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). Connect the **POWER** USB-C port to your computer, and power the board from the DC 12V jack. Then run:
 
   ```bash title="Host PC"
-  ssh root@192.168.7.1
+  adb devices
+  adb shell
   ```
+
+SSH is also enabled over Ethernet.
+
+On first boot, the image grows the root partition and file system to fill the eMMC.
 
 ## Build from Source
 
@@ -73,7 +78,7 @@ cd focalcrest-rockchip-yocto
 
 ### Configure the Edge 2 build
 
-Create a build directory for Edge 2 and set the machine. Without a directory name, `setup-env.sh` uses `build-az07`, and without the `MACHINE` line it builds for another board.
+Create a build directory for Edge 2 and set the machine. Without a directory name, `setup-env.sh` uses `build-edge2`, and without the `MACHINE` line it builds for Edge 2.
 
 ```bash title="Host PC"
 . ./setup-env.sh build-edge2
@@ -85,7 +90,7 @@ echo 'MACHINE = "rk3568-mixtile-edge2"' >> conf/auto.conf
 ### Build
 
 ```bash title="Host PC"
-bitbake focalcrest-image-bringup
+bitbake focalcrest-image-base
 ```
 
 ### Build output
@@ -93,7 +98,7 @@ bitbake focalcrest-image-bringup
 The disk image is written to `tmp/deploy/images/rk3568-mixtile-edge2/` in the build directory:
 
 ```text
-focalcrest-image-bringup-rk3568-mixtile-edge2.rootfs-<timestamp>.wic
+focalcrest-image-base-rk3568-mixtile-edge2.rootfs-<timestamp>.wic
 ```
 
 Install it as described in [Install](#install).
@@ -102,8 +107,4 @@ Install it as described in [Install](#install).
 A self-built image has the same debug settings as the release image, including the `root` login without a password. Review the image configuration before you connect a self-built image to an untrusted network.
 :::
 
-The Edge 2 support is in the `layers/meta-focalcrest/` layer. Its README in the [project repository](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto) describes the machine configuration and the image.
-
-## Known Limitations
-
-The project reports the following as validated on Edge 2: booting from the eMMC, the microSD slot, PCIe Gen3 x2 with an NVMe SSD in the M.2 socket, Gigabit Ethernet, Wi-Fi on both bands, Bluetooth, the USB 3.0 hub, and the USB network link. The eMMC runs in HS200 mode instead of HS400. Other interfaces, for example HDMI, audio, CAN and the serial connectors, are not listed as validated.
+The Edge 2 support is in the `layers/meta-focalcrest/` layer. The [project README](https://github.com/mixtile-rockchip/focalcrest-rockchip-yocto) describes the layer, the image and the supported machines.
