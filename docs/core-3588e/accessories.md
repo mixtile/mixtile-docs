@@ -37,7 +37,7 @@ _Figure 1. Core 3588E Heatsink on the module_
 
 _Figure 2. The heatsink installed, with its fan connected to the carrier board_
 
-Core 3588E modules were made in two versions, which differ in the height of the nuts that hold the heatsink: version 1.0 has 3 mm gold-coloured nuts, and version 2.0 has 2.2 mm silver-coloured nuts. The heatsink comes with a thermal pad for each version. Use the one that matches your module.
+Core 3588E modules were made in two revisions, which differ in the height of the nuts that hold the heatsink: V1.1.0 has 3 mm gold-coloured nuts, and V2.1.0 has 2.2 mm silver-coloured nuts. The heatsink comes with a thermal pad for each revision. Use the one that matches your module.
 
 ### Fan speed
 

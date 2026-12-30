@@ -1,13 +1,17 @@
 ---
 sidebar_position: 3
-description: Write an operating system image to the eMMC of Core 3588E over USB, in MaskROM mode, with Rockchip Flash Tool.
+description: Write an operating system image to the eMMC of Core 3588E over USB with Rockchip Flash Tool. The same MaskROM procedure applies to V1.1.0 and V2.1.0.
 ---
 
 # Flashing an OS Image
 
 Core 3588E runs its operating system from the eMMC on the module. To install or replace the system, you put the module into MaskROM mode, connect the carrier board to a computer over USB, and write an image to the eMMC with Rockchip Flash Tool.
 
-The steps use the Leetop A206 carrier board. On another carrier board, the USB port is in a different place; see its documentation.
+:::info[Carrier board and module revision]
+The flashing and recovery procedure is the same for Core 3588E V1.1.0 and V2.1.0. The steps and module photos on this page show Core 3588E V1.1.0 on the Leetop A206 carrier board.
+
+On the Waveshare JETSON-ORIN-IO-BASE carrier board (V2.1.0), connect the **USB Type-C** port, which is used for system burning, to the computer. On another carrier board, locate its USB device (flashing) port using the carrier board's documentation.
+:::
 
 :::warning
 Flashing replaces everything on the eMMC. Back up anything you want to keep.
@@ -17,7 +21,7 @@ Flashing replaces everything on the eMMC. Back up anything you want to keep.
 
 - Core 3588E seated on its carrier board, see [Quick Start](./quick-start.md#step-1-seat-the-module-on-the-carrier-board)
 - A computer running Windows 10 or 11, macOS 13 or later, or 64-bit x86 Linux
-- A micro-USB data cable, to connect the carrier board to the computer
+- A USB data cable for the carrier board's USB device (flashing) port. On the A206, this is the micro-USB port J5; on the Waveshare JETSON-ORIN-IO-BASE, use the USB Type-C port.
 - Metal tweezers, to short the two MaskROM pads on the module
 - The carrier board's power adapter, see [Power Supply](./power-supply.md)
 - An OS image for Core 3588E
@@ -81,18 +85,18 @@ xattr -dr com.apple.quarantine "/Applications/Rockchip Flash Tool.app"
 
 ## Step 3. Enter MaskROM mode
 
-In MaskROM mode, the module runs nothing from the eMMC and waits for the computer to write to it. This works whatever is on the eMMC, including a module that no longer boots.
+In MaskROM mode, the module runs nothing from the eMMC and waits for the computer to write to it. This works whatever is on the eMMC, including a module that no longer boots. The procedure is the same for Core 3588E V1.1.0 and V2.1.0.
 
-You enter it by shorting two round test pads on the module while the board powers up. The pads sit between the RK3588 and the gold edge connector.
+You enter MaskROM mode by shorting two round test pads on the module while the board powers up. The pads sit between the RK3588 and the gold edge connector.
 
 ![Top side of Core 3588E with the two MaskROM pads between the RK3588 and the edge connector marked, and an enlarged view of the two pads](/img/docs/core-3588e/core-3588e-maskrom-pads.webp)
 
-_Figure 1. The MaskROM pads on Core 3588E_
+_Figure 1. The MaskROM pads on Core 3588E (V1.1.0 shown)_
 
 1. Disconnect the power adapter if the carrier board is on.
-2. Connect the carrier board's **micro-USB** port, J5, to the computer with a micro-USB data cable. The port is on the rear edge, next to Ethernet, see [Hardware Information](/core-3588e/hardware-usage/#connector-locations).
+2. Connect the carrier board's USB device port to the computer with a USB data cable. On the Leetop A206, this is the **micro-USB** port J5 on the rear edge, next to Ethernet, see [Carrier Boards](/core-3588e/hardware-usage/carrier-boards/#a206-connector-locations). On the Waveshare JETSON-ORIN-IO-BASE, use the **USB Type-C** port.
 3. Touch both pads at the same time with the tweezers, so that they are shorted.
-4. Keep them shorted while you connect the power adapter to the **DC power jack**, then release them.
+4. Keep them shorted while you connect the power adapter to the power input, then release them.
 
 :::warning
 Touch only the two pads. Shorting anything else on the powered module can damage it.
@@ -119,7 +123,7 @@ With several boards connected, the **Device** area lists them all. Select the bo
 
 ## Step 6. Boot the new system
 
-1. Disconnect the power adapter and the micro-USB cable.
+1. Disconnect the power adapter and the USB data cable.
 2. Connect a monitor and keyboard as in [Quick Start](./quick-start.md#step-2-connect-the-cables), or a [serial console](./connect.md#serial-console).
 3. Connect the power adapter. Do not touch the MaskROM pads this time.
 
@@ -129,7 +133,7 @@ With several boards connected, the **Device** area lists them all. Select the bo
 
 | Problem | What to do |
 | --- | --- |
-| The **Device** area shows `No device connected` | Check that the cable is in the **micro-USB** port and that it is a data cable, not a charge-only one. Disconnect the power adapter and enter [MaskROM mode](#step-3-enter-maskrom-mode) again, keeping both pads shorted until the power adapter is connected. Click **Refresh**. On Windows, make sure the USB driver is installed. |
+| The **Device** area shows `No device connected` | Check that the cable is in the flashing port (micro-USB J5 on the A206, USB Type-C on the Waveshare JETSON-ORIN-IO-BASE) and that it is a data cable, not a charge-only one. Disconnect the power adapter and repeat [Step 3](#step-3-enter-maskrom-mode), keeping both pads shorted until the power adapter is connected. Click **Refresh**. On Windows, make sure the USB driver is installed. |
 | On Windows, **Driver Not Detected** appears after the driver is installed | Close the tool, then start it again with **Run as administrator**. |
 | `No partition table found; writing as a raw image.` | You selected an archive or an unrelated file. Select the extracted image file. |
 | More than one device matches | Move one board to a different USB port, then click **Refresh**. |

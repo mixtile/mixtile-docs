@@ -1,6 +1,6 @@
 ---
 sidebar_position: 0
-description: The hardware of Core 3588E, how the module and the carrier board divide the work, where the connectors of the Leetop A206 are, and the module dimensions.
+description: The hardware of Core 3588E, how the module and the carrier board divide the work, the reference carrier boards for each revision, and the module dimensions.
 ---
 
 # Hardware Information
@@ -15,11 +15,44 @@ Core 3588E is only the module. It holds the RK3588, the memory, the eMMC, the po
 
 Every port you plug a cable into is on the carrier board. The carrier board decides which of the module's interfaces you can reach, and with which connector.
 
+## Hardware Revisions
+
+Core 3588E has two hardware revisions. They use the same 260-pin SO-DIMM connector and boot from the same Mixtile OS image, but differ in memory, storage, Ethernet, display and some pin functions.
+
+### Identify Your Revision
+
+Check the version printed on the module:
+
+| Version printed on the module | Revision | Product page |
+| --- | --- | --- |
+| `V1.1.0` | Core 3588E V1.1.0 | [Core 3588E](https://www.mixtile.com/core-3588e/) |
+| `V2.1.0` | Core 3588E D5 (V2.1.0) | [Core 3588E D5](https://www.mixtile.com/core-3588e-d5/) |
+
+If the printed version is not visible, check the order details or send a photo of the module and the carrier board model to [Mixtile support](mailto:support@mixtile.com).
+
+Use the matching revision when you choose the [pinout and hardware documents](./connector-pinout.md#overview) or a [carrier board](./carrier-boards.md#carrier-boards-by-revision).
+
+| Feature | Core 3588E V1.1.0 | Core 3588E D5 (V2.1.0) |
+| --- | --- | --- |
+| Memory | LPDDR4 | LPDDR5 |
+| Storage | 32 GB to 256 GB eMMC 5.1 | 32 GB, 64 GB or 128 GB eMMC 5.1 |
+| Ethernet | RTL8211F-CG, 1 GbE (GMAC0/RGMII) | Intel I226-V, 2.5 GbE (PCIe 2.0 x1) |
+| Display | Port 0 + Port 1: DisplayPort and HDMI at the same time | 1x DP/eDP/HDMI (DP1, default eDP1) + 1x DP/eDP/USB 3.0 combo (DP0) |
+| Device tree | `rk3588-mixtile-core3588e.dtb` | `rk3588-mixtile-core3588e-v2.dtb` |
+
+For V2.1.0, contact Mixtile for available memory capacities and confirm eMMC availability when ordering.
+
+The current Mixtile OS image includes both device trees. U-Boot reads the board-ID ADC (SARADC channel 5) and selects the device tree that matches the module, so the same image boots either revision.
+
+For the Core 3588E V2.1.0 pins, see [V2.1.0 pin assignment](/core-3588e/hardware-usage/connector-pinout/?revision=v2#v2-pin-assignment). For carrier boards for each revision, see [Carrier Boards](./carrier-boards.md#carrier-boards-by-revision).
+
+Unless noted, the module sections and interface pages describe Core 3588E V1.1.0 with the [Leetop A206](./carrier-boards.md#leetop-a206-carrier-board). For carrier board connector locations, see [Carrier Boards](./carrier-boards.md).
+
 ## Module Block Diagram
 
 ![Block diagram of Core 3588E: the RK3588 with power (PMIC and discrete power), Ethernet over RGMII, display outputs, MIPI CSI camera inputs, LPDDR4 and eMMC 5.1 on one side, and I²S, I²C, SPI, USB, PCIe, UART and CAN on the other](/img/docs/core-3588e/core-3588e-block-diagram.webp)
 
-_Figure 1. Block diagram of Core 3588E_
+_Figure 1. Block diagram of Core 3588E V1.1.0_
 
 ## Module Interfaces
 
@@ -40,51 +73,10 @@ The module brings these interfaces to the edge connector. The pin of each signal
 | SD | One SD card interface |
 | [RTC](./rtc.md) | Real-time clock on the module, with a backup battery input |
 
-## Leetop A206 Carrier Board
-
-This documentation uses the Leetop A206, a carrier board for the Jetson TX2 NX.
-
-### Connector Locations
-
-The numbers in Figures 2 to 4 match the table below.
-
-![Top side of the Leetop A206 with numbered markers 1 to 8: SO-DIMM socket, button header, CAN header, fan header, 40-pin header, two CSI camera connectors, PoE header and power LED](/img/docs/core-3588e/core-3588e-a206-locator.webp)
-
-_Figure 2. Top side_
-
-![Rear edge of the Leetop A206 with numbered markers 9 to 13: DC power jack, the stacked DP and HDMI connector, four USB 3.0 ports, Ethernet and micro-USB](/img/docs/core-3588e/core-3588e-a206-rear-io.webp)
-
-_Figure 3. Rear edge_
-
-![Bottom side of the Leetop A206 with numbered markers 14 to 16: M.2 Key E socket J10, M.2 Key M socket J11 and RTC battery holder](/img/docs/core-3588e/core-3588e-a206-bottom.webp)
-
-_Figure 4. Bottom side_
-
-| # | Connector | What it is for |
-| ---: | --- | --- |
-| 1 | SO-DIMM socket | [Holds the module](/core-3588e/getting-started/quick-start#step-1-seat-the-module-on-the-carrier-board) |
-| 2 | Button header | [Debug UART](./debug-uart.md), power button and reset |
-| 3 | CAN header | CAN bus |
-| 4 | Fan header | [Heatsink fan](/core-3588e/accessories), 5 V PWM |
-| 5 | 40-pin header | [UART, I²C, SPI, I²S and GPIO](./40-pin-header.md), at 3.3 V |
-| 6 | 2 x CSI camera, CAM0 and CAM1 | [MIPI CSI cameras](./mipi-csi.md) |
-| 7 | PoE header | Optional Power over Ethernet module |
-| 8 | Power LED | Blinks once the system is running |
-| 9 | DC power jack | [Power input](/core-3588e/getting-started/power-supply), 9 V to 19 V DC |
-| 10 | DP (upper), HDMI (lower) | [Monitor](./display.md) |
-| 11 | 4 x USB 3.0 | Keyboard, mouse, storage and other USB devices |
-| 12 | Ethernet | Gigabit Ethernet |
-| 13 | Micro-USB, J5 | [Flashing an OS image](/core-3588e/getting-started/install-os) |
-| 14 | M.2 Key E, J10 | [Wi-Fi and Bluetooth card](./m2.md#wi-fi-and-bluetooth-card) |
-| 15 | M.2 Key M, J11 | [NVMe SSD](./m2.md#nvme-ssd) |
-| 16 | RTC battery holder | [Backup battery for the RTC](./rtc.md), CR1225 |
-
-The carrier board also has a microSD card slot. Which interfaces an operating system sets up depends on that system; for Mixtile OS, see [Interfaces in Mixtile OS](/core-3588e/system-usage#interfaces-in-mixtile-os).
-
 ## Dimensions
 
 ![Outline drawing of Core 3588E: top view with the positions of the two screw holes and the two M2.5 nuts, side view with a 1.20 mm board thickness, and bottom view](/img/docs/core-3588e/core-3588e-dimensions.webp)
 
-_Figure 5. Dimensions of Core 3588E, in millimetres_
+_Figure 2. Dimensions of Core 3588E, in millimetres_
 
 The module measures 69.6 x 45 mm, the size of the Jetson TX2 NX, and the board is 1.2 mm thick. The two 2.7 mm screw holes, at the corners opposite the edge connector, fix it to the carrier board. The two M2.5 nuts on the module hold the heatsink.

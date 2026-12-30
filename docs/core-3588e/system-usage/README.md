@@ -40,27 +40,29 @@ The Ethernet port gets its address by DHCP. Networks, including Wi-Fi, are manag
 
 ## Interfaces in Mixtile OS
 
+The current Mixtile OS image boots both Core 3588E hardware revisions. U-Boot selects the device tree that matches the module from the board ID; see [Hardware Revisions](/core-3588e/hardware-usage/#hardware-revisions). The device names and defaults below were tested on Core 3588E V1.1.0 with the Leetop A206.
+
 The hardware of each interface is described in [Hardware Usage](/core-3588e/hardware-usage). The table below lists which of them Mixtile OS sets up, and their device names. Interfaces that are not set up are still present on the module; using them needs a system configured for them.
 
 | Interface | In Mixtile OS |
 | --- | --- |
-| HDMI output | Set up. See [Display](/core-3588e/hardware-usage/display). |
-| DisplayPort output | Set up. See [Display](/core-3588e/hardware-usage/display). |
-| PCIe 3.0 | Set up, up to four lanes. See [M.2](/core-3588e/hardware-usage/m2). |
-| PCIe 2.1 | Set up, one lane. See [M.2](/core-3588e/hardware-usage/m2). |
-| USB 3.0, USB 2.0 | USB 3.0, USB 2.0 port 0 and one further USB 2.0 port are set up. USB 2.0 port 0 is also the flashing port. |
+| HDMI output | Set up · [Display](/core-3588e/hardware-usage/display) |
+| DisplayPort output | Set up · [Display](/core-3588e/hardware-usage/display) |
+| PCIe 3.0 | Set up, up to four lanes · [M.2](/core-3588e/hardware-usage/m2) |
+| PCIe 2.1 | Set up, one lane · [M.2](/core-3588e/hardware-usage/m2) |
+| USB 3.0, USB 2.0 | Set up · USB 3.0, USB 2.0 port 0 and one further USB 2.0 port; port 0 is also the flashing port |
 | Gigabit Ethernet | Set up as `end0` |
 | Debug UART, UART2 | Serial console, 1500000 baud |
 | UART0 | `/dev/ttyS7` |
-| UART1 | `/dev/ttyS1`. See [40-pin Header](/core-3588e/hardware-usage/40-pin-header#uart). |
-| I2C0 | `/dev/i2c-0`. The RTC on the module is at address `0x51`. |
-| I2C1 | `/dev/i2c-1`. See [40-pin Header](/core-3588e/hardware-usage/40-pin-header#i2c). |
+| UART1 | `/dev/ttyS1` · [40-pin Header](/core-3588e/hardware-usage/40-pin-header#uart) |
+| I2C0 | `/dev/i2c-0` · RTC at `0x51` |
+| I2C1 | `/dev/i2c-1` · [40-pin Header](/core-3588e/hardware-usage/40-pin-header#i2c) |
 | SPI0, SPI1 | `/dev/spidev0.0`, `/dev/spidev1.1` |
-| GPIO | Named lines for pins 7, 15, 29, 31, 32 and 33 of the 40-pin header. See [40-pin Header](/core-3588e/hardware-usage/40-pin-header#gpio). |
+| GPIO | 40-pin header pins 7, 15, 29, 31, 32, 33 · [40-pin Header](/core-3588e/hardware-usage/40-pin-header#gpio) |
 | SD card | Set up, for storage |
-| Fan | Fan speed follows the SoC temperature. See [Accessories](/core-3588e/accessories). |
-| RTC | Set up. See [RTC](/core-3588e/hardware-usage/rtc). |
-| MIPI CSI | Not set up by default. See [MIPI CSI](/core-3588e/hardware-usage/mipi-csi). |
+| Fan | Fan speed follows SoC temperature · [Accessories](/core-3588e/accessories) |
+| RTC | Set up · [RTC](/core-3588e/hardware-usage/rtc) |
+| MIPI CSI | Not set up by default · [MIPI CSI](/core-3588e/hardware-usage/mipi-csi) |
 | MIPI DSI, CAN, I²S | Not set up |
 
 Mixtile OS always starts from the eMMC. A microSD card or an NVMe SSD is used for data.

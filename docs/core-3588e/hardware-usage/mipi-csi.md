@@ -1,11 +1,15 @@
 ---
 sidebar_position: 7
-description: The MIPI CSI camera inputs of Core 3588E, the two camera connectors of the Leetop A206, and how to connect a camera module.
+description: The MIPI CSI camera inputs of Core 3588E V1.1.0 and V2.1.0, the camera connectors of the Leetop A206, and how to connect a camera module.
 ---
 
 # MIPI CSI
 
-Core 3588E has five MIPI CSI-2 camera inputs on its edge connector:
+:::info[Module revision]
+The connector photos and the camera connector map on this page describe **Core 3588E V1.1.0 on the Leetop A206 carrier board**. Core 3588E V2.1.0 has different CSI pin assignments; see [Core 3588E V2.1.0](#core-3588e-v210) below.
+:::
+
+Core 3588E V1.1.0 has five MIPI CSI-2 camera inputs on its edge connector:
 
 | Input | Lanes | Can combine to |
 | --- | --- | --- |
@@ -49,3 +53,24 @@ Connect the camera with the carrier board powered off.
 ![A camera module connected to a camera connector of the Leetop A206 with a ribbon cable](/img/docs/mipi-csi/a18450f72dfa.webp)
 
 _Figure 2. A camera module connected to the carrier board_
+
+## Core 3588E V2.1.0 \{#core-3588e-v210\}
+
+Core 3588E V2.1.0 brings MIPI CSI-2 camera inputs for CSI0 to CSI5 to the edge connector:
+
+| Input | Connector pins | Lanes |
+| --- | --- | --- |
+| CSI0 | 4, 6, 10, 12, 16, 18 | Two data lanes and a clock lane |
+| CSI1 | 3, 5, 9, 11, 15, 17 | Two data lanes and a clock lane |
+| CSI2 | 22, 24, 28, 30, 34, 36 | Two data lanes and a clock lane |
+| CSI3 | 21, 23, 27, 29, 33, 35 | Two data lanes and a clock lane |
+| CSI4 | 58, 60, 64, 66, 70, 72 | Two data lanes and a clock lane |
+| CSI5 | 76, 78, 82, 84, 88, 90 | Two data lanes and a clock lane |
+
+On V2.1.0, the CSI0 and CSI1 signals are swapped at the connector: the pins named `CSI1_*` carry the processor's CSI0 port, and the pins named `CSI0_*` carry the processor's CSI1 port. CSI4 and CSI5 are new 2-lane inputs on the pins that carry MIPI DSI on V1.1.0; MIPI DSI is not available on V2.1.0.
+
+The camera control signals (`CAM_I2C`, `CAM0_MCLK`, `CAM0_PWDN`, `CAM1_MCLK` and `CAM1_PWDN`) are on the same pins as V1.1.0. See [V2.1.0 camera pins](/core-3588e/hardware-usage/connector-pinout/?revision=v2#v2-camera) and [Hardware Documents](/core-3588e/download#hardware-documents).
+
+:::note
+The current Mixtile OS image does not set up a camera by default.
+:::

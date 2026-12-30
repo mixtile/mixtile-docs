@@ -7,7 +7,7 @@ description: Keep the time of Core 3588E while it is powered off, with a backup 
 
 Core 3588E has a real-time clock (RTC) on the module. While the module is powered, the RTC keeps counting. When power is removed, it needs a backup battery on the carrier board, connected to the `PMIC_BBAT` pin of the module; without one, the time is lost at every power-off.
 
-On the Leetop A206, the battery holder is on the bottom side of the carrier board, see [Hardware Information](./README.md#connector-locations). It takes a CR1225 coin cell. The battery is not included.
+On the Leetop A206, the battery holder is on the bottom side of the carrier board, see [Carrier Boards](./carrier-boards.md#a206-connector-locations). It takes a CR1225 coin cell. The battery is not included.
 
 ![Bottom side of the Leetop A206 with marker 16 on the RTC battery holder in the corner, with the plus sign printed next to it](/img/docs/core-3588e/core-3588e-rtc-location.webp)
 

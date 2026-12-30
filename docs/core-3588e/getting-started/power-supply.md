@@ -13,9 +13,10 @@ Use the power input and the adapter that the carrier board's manufacturer specif
 
 | Carrier board | Power input | Requirement |
 | --- | --- | --- |
-| Leetop A206 | DC power jack, on the rear edge | 9 V to 19 V DC, 3 A. Plug: 5.5 mm outer diameter, 2.5 mm inner diameter, center positive. |
+| Leetop A206 (V1.1.0) | DC power jack, on the rear edge | 9 V to 19 V DC, 3 A. Plug: 5.5 mm outer diameter, 2.5 mm inner diameter, center positive. |
+| Waveshare JETSON-ORIN-IO-BASE (V2.1.0) | DC power jack | 9 V to 19 V DC. Plug: 5.5 x 2.5 mm. |
 
-On the Leetop A206, the micro-USB port is for data and flashing only and does not power the board.
+On the Leetop A206, the micro-USB port is for data and flashing only and does not power the board. On the Waveshare JETSON-ORIN-IO-BASE, the USB Type-C port is for system burning and data communication. See the carrier board documentation for details.
 
 The carrier board starts the module as soon as power is connected. On the Leetop A206, the power LED next to the micro-USB port starts blinking once the system is running.
 
@@ -23,7 +24,7 @@ The carrier board starts the module as soon as power is connected. On the Leetop
 
 The module has a single power input: **5 V DC** on the `VDD_IN` pins of the edge connector, pins 251 to 260. It generates every other voltage it needs on the module, so the carrier board does not supply any I/O voltages.
 
-A carrier board designed for the Jetson TX2 NX already provides this 5 V rail and the power-on sequence. If you are designing your own carrier board, see [Carrier Boards](/core-3588e/hardware-usage/carrier-boards#designing-a-carrier-board).
+A carrier board designed for the matching Jetson module (Jetson TX2 NX for V1.1.0, Jetson Orin Nano for V2.1.0) already provides this 5 V rail and the power-on sequence.
 
 ## Powering attached devices
 
