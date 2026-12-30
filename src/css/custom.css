@@ -305,3 +305,270 @@ html[class~="docs-doc-id-ai-kit/applications/README"] .theme-doc-markdown th:fir
   width: 52%;
   text-align: left;
 }
+
+/* Carrier board page: revision tabs. */
+.revision-tabs .tabs {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.revision-tabs .tabs__item {
+  flex: 1 1 auto;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+@media (max-width: 600px) {
+  .revision-tabs .tabs__item {
+    flex-basis: 100%;
+  }
+}
+
+/* Carrier board page: revision summary table. */
+.carrier-table table {
+  display: table;
+  width: 100%;
+}
+.carrier-table th,
+.carrier-table td {
+  vertical-align: top;
+}
+.carrier-table th:first-child,
+.carrier-table td:first-child {
+  width: 22%;
+}
+
+/* Carrier board page: figure and connector table side by side. */
+.carrier-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 0.75rem 1.25rem;
+  align-items: start;
+  margin: 0.5rem 0 1.5rem;
+}
+.carrier-view-figure p { margin: 0; }
+.carrier-view-figure p:first-child { line-height: 0; }
+.carrier-view-figure img { width: 100%; height: auto; }
+.carrier-view-figure p:last-child {
+  margin-top: 0.45rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.82rem;
+}
+.carrier-view-table { overflow-x: auto; }
+.carrier-view-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+}
+.carrier-view-table th,
+.carrier-view-table td {
+  padding: 0.45rem 0.55rem;
+  vertical-align: top;
+}
+.carrier-view-table th:first-child,
+.carrier-view-table td:first-child {
+  width: 2.2rem;
+  text-align: center;
+}
+@media (max-width: 1280px) {
+  .carrier-view {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* 260-pin connector page. */
+.pinout-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.4rem;
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.82rem;
+}
+.pinout-jump span {
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 600;
+}
+.pinout-jump a {
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  background: var(--ifm-color-emphasis-100);
+  text-decoration: none;
+}
+.pinout-jump a:hover {
+  text-decoration: underline;
+}
+.pinout-pins {
+  margin-bottom: 1rem;
+}
+.pinout-pins table {
+  display: table;
+  width: 100%;
+}
+.pinout-pins th,
+.pinout-pins td {
+  padding: 0.4rem 0.55rem;
+  vertical-align: top;
+}
+.pinout-pins thead th {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  z-index: 2;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 1px 0 var(--ifm-table-border-color);
+}
+.pinout-pins th:nth-child(2),
+.pinout-pins td:nth-child(2),
+.pinout-pins th:nth-child(3),
+.pinout-pins td:nth-child(3) {
+  width: 3.4rem;
+  text-align: center;
+}
+.pinout-table {
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+.pinout-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+.pinout-table th,
+.pinout-table td {
+  vertical-align: top;
+}
+@media (max-width: 700px) {
+  .pinout-pins table {
+    table-layout: fixed;
+    font-size: 0.72rem;
+  }
+  .pinout-pins th,
+  .pinout-pins td {
+    padding: 0.3rem 0.22rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .pinout-pins th:nth-child(1),
+  .pinout-pins td:nth-child(1),
+  .pinout-pins th:nth-child(4),
+  .pinout-pins td:nth-child(4) {
+    width: 36%;
+  }
+  .pinout-pins th:nth-child(2),
+  .pinout-pins td:nth-child(2),
+  .pinout-pins th:nth-child(3),
+  .pinout-pins td:nth-child(3) {
+    width: 14%;
+  }
+  .pinout-table {
+    margin-bottom: 0.75rem;
+    overflow: visible;
+  }
+  .pinout-table table,
+  .pinout-table table thead,
+  .pinout-table table tbody,
+  .pinout-table table tr,
+  .pinout-table table th,
+  .pinout-table table td {
+    display: block;
+    width: auto;
+  }
+  .pinout-table table {
+    width: 100%;
+    font-size: 0.82rem;
+  }
+  .pinout-table table thead {
+    display: none;
+  }
+  .pinout-table table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "pin name"
+      "desc desc"
+      "dir type";
+    gap: 0.1rem 0.45rem;
+    margin-bottom: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--ifm-table-border-color);
+    border-radius: 8px;
+    background: var(--ifm-background-surface-color);
+  }
+  .pinout-table table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .pinout-table table td:nth-child(1) {
+    grid-area: pin;
+    color: var(--ifm-color-primary);
+    font-weight: 700;
+  }
+  .pinout-table table td:nth-child(1)::before {
+    content: "Pin ";
+  }
+  .pinout-table table td:nth-child(2) {
+    grid-area: name;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .pinout-table table td:nth-child(3) {
+    grid-area: desc;
+    color: var(--ifm-color-emphasis-800);
+    line-height: 1.45;
+  }
+  .pinout-table table td:nth-child(4) {
+    grid-area: dir;
+    color: var(--ifm-color-emphasis-700);
+    font-size: 0.75rem;
+  }
+  .pinout-table table td:nth-child(4)::before {
+    content: "Direction: ";
+    font-weight: 600;
+  }
+  .pinout-table table td:nth-child(5) {
+    grid-area: type;
+    color: var(--ifm-color-emphasis-700);
+    font-size: 0.75rem;
+  }
+  .pinout-table table td:nth-child(5)::before {
+    content: "Type: ";
+    font-weight: 600;
+  }
+}
+
+/* Downloads tables. */
+.download-table table {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+  font-size: 0.92rem;
+}
+.download-table th,
+.download-table td {
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+.download-table tbody td:first-child {
+  width: 27%;
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+}
+.download-table tbody td a {
+  color: var(--ifm-link-color);
+}
+.download-table .doc-muted {
+  color: var(--ifm-color-emphasis-400);
+}
+@media (max-width: 700px) {
+  .download-table table {
+    font-size: 0.8rem;
+  }
+  .download-table th,
+  .download-table td {
+    padding: 0.4rem 0.45rem;
+  }
+}

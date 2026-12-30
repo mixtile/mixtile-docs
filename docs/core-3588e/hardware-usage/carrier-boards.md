@@ -1,17 +1,139 @@
 ---
 sidebar_position: 1
-description: What Jetson TX2 NX compatibility means for Core 3588E, which carrier boards it runs on, and what a carrier board design must provide.
+description: Select a carrier board for Core 3588E V1.1.0 or V2.1.0, compare the reference carrier boards, and find connector locations, power inputs and controls.
 ---
 
 # Carrier Boards
 
-Core 3588E needs a carrier board. This page explains which carrier boards it works with, what "compatible with the Jetson TX2 NX" does and does not mean, and what to check when you choose or design a carrier board.
+Core 3588E needs a carrier board. The carrier board provides the power input and all the ports, and it decides which of the module's interfaces you can reach.
 
-## Jetson TX2 NX Compatibility
+:::info[Check your module revision first]
 
-Core 3588E is built to the Jetson TX2 NX module standard, so it drops into carrier boards made for that module. It is not a Jetson: it has a Rockchip SoC and runs Rockchip software.
+- **Core 3588E V1.1.0** uses carrier boards for the **Jetson TX2 NX**.
+- **Core 3588E V2.1.0** uses pin definitions designed for **NVIDIA Jetson Orin Nano** carrier boards; the carrier must route the DP1 group to the display connector.
 
-| Aspect | Core 3588E |
+The two revisions use the same 260-pin connector, but not all the same pins. Do not assume that a carrier board for one revision works with the other. See [Identify Your Revision](./README.md#identify-your-revision) and the [pin-function comparison](/core-3588e/download#hardware-documents).
+
+:::
+
+## Choose a Carrier Board \{#carrier-boards-by-revision\}
+
+<div className="carrier-table">
+
+| Item | Core 3588E V1.1.0 | Core 3588E D5 (V2.1.0) |
+| --- | --- | --- |
+| Reference carrier | **Leetop A206** | **Waveshare JETSON-ORIN-IO-BASE** |
+| Other carrier boards | Seeed J202; NVIDIA P3449-B01 | Jetson Orin Nano-class carriers with display on DP1 group |
+| Interfaces | HDMI + DisplayPort; Gigabit Ethernet; 4 x USB 3.0 Type-A | DisplayPort (DP1); RJ45 Gigabit Ethernet; 4 x USB Type-A, 1 x USB Type-C (burning/data) |
+| Notes | Used in the step-by-step examples for V1.1.0 | Used in the step-by-step examples for V2.1.0; check the pin-function comparison |
+
+</div>
+
+Use a carrier board whose manufacturer lists the module revision you have.
+
+- **For Core 3588E V1.1.0:** use a carrier board that supports the Jetson TX2 NX. Carrier boards made only for other Jetson modules may use some pins differently. The Jetson Orin Nano, for example, has USB and PCIe on pins where Core 3588E V1.1.0 has DisplayPort, camera and SD card signals.
+- **For Core 3588E V2.1.0:** check the pin-function comparison and use an Orin Nano-class carrier with the display on the DP1 group, such as the Waveshare JETSON-ORIN-IO-BASE. Some pins differ from the Jetson Orin Nano and from V1.1.0; see [V2.1.0 pin assignment](/core-3588e/hardware-usage/connector-pinout/?revision=v2#v2-pin-assignment).
+
+Other carrier boards:
+
+- **Seeed J202 (for Core 3588E V1.1.0):** Jetson Nano / Xavier NX layout. Its display and Ethernet pin mapping matches the A206; Mixtile expects it to work with the current Mixtile OS image.
+- **NVIDIA P3449-B01 (for Core 3588E V1.1.0):** developer-kit carrier with the same display mapping as the A206.
+- **Other Orin Nano-class carriers (for Core 3588E V2.1.0):** the carrier must route the DP1 group to the display connector. Check the pin-function comparison before selecting one; see [V2.1.0 pin assignment](/core-3588e/hardware-usage/connector-pinout/?revision=v2#v2-pin-assignment).
+
+On another carrier board, the interfaces of the module are the same, but they may reach different connectors, or none at all. Check the carrier board's documentation for:
+
+- The power input and the adapter it needs, see [Power Supply](/core-3588e/getting-started/power-supply)
+- The USB port connected to USB 2.0 port 0 of the module, which is used for [flashing](/core-3588e/getting-started/install-os)
+- The header connected to the debug UART, UART2, for the [serial console](/core-3588e/getting-started/connect#serial-console)
+
+## Connector Locations
+
+<RevisionTabs queryString="revision" defaultValue="v1">
+<TabItem value="v1" label="Core 3588E V1.1.0">
+
+### Leetop A206 Carrier Board \{#leetop-a206-carrier-board\}
+
+The Leetop A206 is the reference carrier board for Core 3588E V1.1.0 in this documentation. It is a carrier board for the Jetson TX2 NX.
+
+#### A206 Connector Locations \{#a206-connector-locations\}
+
+The numbers in Figures 1 to 3 match the tables below.
+
+**Top side**
+
+<div className="carrier-view">
+<div className="carrier-view-figure">
+
+![Top side of the Leetop A206 with numbered markers 1 to 8: SO-DIMM socket, button header, CAN header, fan header, 40-pin header, two CSI camera connectors, PoE header and power LED](/img/docs/core-3588e/core-3588e-a206-locator.webp)
+
+_Figure 1. Leetop A206, top side_
+
+</div>
+<div className="carrier-view-table">
+
+| # | Connector | What it is for |
+| ---: | --- | --- |
+| 1 | SO-DIMM socket | [Holds the module](/core-3588e/getting-started/quick-start#step-1-seat-the-module-on-the-carrier-board) |
+| 2 | Button header | [Debug UART](./debug-uart.md), power button and reset |
+| 3 | CAN header | CAN bus |
+| 4 | Fan header | [Heatsink fan](/core-3588e/accessories), 5 V PWM |
+| 5 | 40-pin header | [UART, I²C, SPI, I²S and GPIO](./40-pin-header.md), at 3.3 V |
+| 6 | 2 x CSI camera, CAM0 and CAM1 | [MIPI CSI cameras](./mipi-csi.md) |
+| 7 | PoE header | Optional Power over Ethernet module |
+| 8 | Power LED | Blinks once the system is running |
+
+</div>
+</div>
+
+**Rear edge**
+
+<div className="carrier-view">
+<div className="carrier-view-figure">
+
+![Rear edge of the Leetop A206 with numbered markers 9 to 13: DC power jack, the stacked DP and HDMI connector, four USB 3.0 ports, Ethernet and micro-USB](/img/docs/core-3588e/core-3588e-a206-rear-io.webp)
+
+_Figure 2. Leetop A206, rear edge_
+
+</div>
+<div className="carrier-view-table">
+
+| # | Connector | What it is for |
+| ---: | --- | --- |
+| 9 | DC power jack | [Power input](/core-3588e/getting-started/power-supply), 9 V to 19 V DC |
+| 10 | DP (upper), HDMI (lower) | [Monitor](./display.md) |
+| 11 | 4 x USB 3.0 | Keyboard, mouse, storage and other USB devices |
+| 12 | Ethernet | Gigabit Ethernet |
+| 13 | Micro-USB, J5 | [Flashing an OS image](/core-3588e/getting-started/install-os) |
+
+</div>
+</div>
+
+**Bottom side**
+
+<div className="carrier-view">
+<div className="carrier-view-figure">
+
+![Bottom side of the Leetop A206 with numbered markers 14 to 16: M.2 Key E socket J10, M.2 Key M socket J11 and RTC battery holder](/img/docs/core-3588e/core-3588e-a206-bottom.webp)
+
+_Figure 3. Leetop A206, bottom side_
+
+</div>
+<div className="carrier-view-table">
+
+| # | Connector | What it is for |
+| ---: | --- | --- |
+| 14 | M.2 Key E, J10 | [Wi-Fi and Bluetooth card](./m2.md#wi-fi-and-bluetooth-card) |
+| 15 | M.2 Key M, J11 | [NVMe SSD](./m2.md#nvme-ssd) |
+| 16 | RTC battery holder | [Backup battery for the RTC](./rtc.md), CR1225 |
+
+</div>
+</div>
+
+#### Jetson TX2 NX Compatibility \{#jetson-tx2-nx-compatibility\}
+
+Core 3588E V1.1.0 is built to the Jetson TX2 NX module standard, so it drops into carrier boards made for that module. It is not a Jetson: it has a Rockchip SoC and runs Rockchip software.
+
+| Aspect | Core 3588E V1.1.0 |
 | --- | --- |
 | Size and mounting | Same as the Jetson TX2 NX: 69.6 x 45 mm, with the mounting holes in the same places |
 | Connector | 260-pin SO-DIMM edge connector, same as the Jetson TX2 NX |
@@ -22,28 +144,102 @@ Core 3588E is built to the Jetson TX2 NX module standard, so it drops into carri
 
 For every pin, see [260-pin Connector](./connector-pinout.md) and the [pin comparison with the Jetson TX2 NX and the Jetson Orin Nano](pathname:///files/core-3588e/core3588e_jetson_pin_comparison_rev01.pdf) (PDF).
 
-## Choosing a Carrier Board
+</TabItem>
+<TabItem value="v2" label="Core 3588E V2.1.0">
 
-Use a carrier board whose manufacturer lists the Jetson TX2 NX as a supported module. Carrier boards made only for other Jetson modules may use some pins differently. The Jetson Orin Nano, for example, has USB and PCIe on pins where Core 3588E has DisplayPort, camera and SD card signals.
+### Waveshare JETSON-ORIN-IO-BASE Carrier Board (V2.1.0) \{#waveshare-orin-io-base\}
 
-This documentation is written and tested on the **Leetop A206**. Its connectors are shown in [Hardware Information](./README.md#leetop-a206-carrier-board). On another carrier board, the interfaces of the module are the same, but they may reach different connectors, or none at all. Check the carrier board's documentation for:
+The Waveshare JETSON-ORIN-IO-BASE is the reference carrier board for Core 3588E V2.1.0 in this documentation. It provides a DisplayPort output on the DP1 group.
 
-- The power input and the adapter it needs, see [Power Supply](/core-3588e/getting-started/power-supply)
-- The USB port connected to USB 2.0 port 0 of the module, which is used for [flashing](/core-3588e/getting-started/install-os)
-- The header connected to the debug UART, UART2, for the [serial console](/core-3588e/getting-started/connect#serial-console)
+#### Waveshare Connector Locations \{#waveshare-connector-locations\}
 
-## Software Support
+The numbers in Figures 1 to 3 match the tables below.
 
-The interfaces on the edge connector are hardware features of the module. Which of them an operating system sets up, and under which device names, depends on that system. For Mixtile OS, see [Interfaces in Mixtile OS](/core-3588e/system-usage#interfaces-in-mixtile-os).
+**Top side**
 
-## Designing a Carrier Board
+<div className="carrier-view">
+<div className="carrier-view-figure">
 
-If you design your own carrier board, follow a Jetson TX2 NX carrier board design, and check these points for Core 3588E:
+![Top side of the Waveshare JETSON-ORIN-IO-BASE with numbered markers 1 to 5: SO-DIMM socket, 12-pin header, CSI camera connectors, 40-pin GPIO header and 4-pin PWM fan header](/img/docs/core-3588e/core-3588e-waveshare-base-top.webp)
 
-- **Power.** Supply 5 V on `VDD_IN`, pins 251 to 260, and follow the [power sequence](./connector-pinout.md#power-sequence) with `POWER_EN` and `SYS_RESET*`.
-- **HDMI hot-plug detect.** The module passes the HDMI hot-plug signal on pin 96 straight to the SoC. Jetson carrier board designs invert it in their level shifter, and Mixtile OS is configured for that inverted signal. With a non-inverting level shifter, Mixtile OS reports a monitor when none is connected, and no monitor when one is. The DisplayPort hot-plug signal on pin 88 is not inverted.
-- **PCIe polarity.** Do not swap the positive and negative lines of a PCIe pair. The RK3588 cannot correct swapped polarity, and the link fails.
-- **PCIe 3.0 lanes.** For four lanes, connect pins 148 to 157. A design that follows the Jetson TX2 NX leaves them unconnected and gets two lanes.
-- **Flashing and recovery.** Bring USB 2.0 port 0, pins 109 and 111, to a USB device connector, and `FORCE_RECOVERY*`, pin 214, to a jumper or a button to ground.
-- **Debug UART.** Bring UART2, pins 236 and 238, to a header.
-- **Boot device.** The eMMC is on the module, and Mixtile OS starts from it, so the carrier board needs no boot media.
+_Figure 1. Waveshare JETSON-ORIN-IO-BASE, top side_
+
+</div>
+<div className="carrier-view-table">
+
+| # | Connector | What it is for |
+| ---: | --- | --- |
+| 1 | SO-DIMM socket | [Holds the module](/core-3588e/getting-started/quick-start#step-1-seat-the-module-on-the-carrier-board) |
+| 2 | 12-pin header | Power supply, reset, force recovery, serial debug, auto power-up enable and power indicator |
+| 3 | 2 x CSI camera connectors | CSI cameras; an adapter cable is required |
+| 4 | 40-pin GPIO header | 40-pin expansion header |
+| 5 | 4-pin PWM fan header | Heatsink fan |
+
+</div>
+</div>
+
+**Rear edge**
+
+<div className="carrier-view">
+<div className="carrier-view-figure">
+
+![Rear edge of the Waveshare JETSON-ORIN-IO-BASE with numbered markers 6 to 10: DC power jack, DisplayPort, four USB Type-A ports, RJ45 Ethernet and USB Type-C](/img/docs/core-3588e/core-3588e-waveshare-base-side.webp)
+
+_Figure 2. Waveshare JETSON-ORIN-IO-BASE, rear edge_
+
+</div>
+<div className="carrier-view-table">
+
+| # | Connector | What it is for |
+| ---: | --- | --- |
+| 6 | DC power jack | [Power input](/core-3588e/getting-started/power-supply), 9 V to 19 V DC, 5.5 x 2.5 mm plug |
+| 7 | DisplayPort connector | [Monitor](./display.md#v2-1-0), on the DP1 group |
+| 8 | 4 x USB 3.2 Gen2 Type-A | Keyboard, mouse, storage and other USB devices |
+| 9 | RJ45 Ethernet | Gigabit Ethernet |
+| 10 | USB Type-C | System burning and data communication |
+
+</div>
+</div>
+
+**Bottom side**
+
+<div className="carrier-view">
+<div className="carrier-view-figure">
+
+![Bottom side of the Waveshare JETSON-ORIN-IO-BASE with numbered markers 11 to 14: M.2 Key E socket, two M.2 Key M sockets and RTC battery header](/img/docs/core-3588e/core-3588e-waveshare-base-bottom.webp)
+
+_Figure 3. Waveshare JETSON-ORIN-IO-BASE, bottom side_
+
+</div>
+<div className="carrier-view-table">
+
+| # | Connector | What it is for |
+| ---: | --- | --- |
+| 11 | M.2 Key E | Wireless NIC |
+| 12 | M.2 Key M | NVMe SSD |
+| 13 | M.2 Key M | NVMe SSD |
+| 14 | RTC battery header | Backup battery for the RTC, PH1.25 2-pin |
+
+</div>
+</div>
+
+#### Waveshare Specifications
+
+| Item | Details |
+| --- | --- |
+| Supported module | Core 3588E D5 (V2.1.0) |
+| Display | 1 x DisplayPort, on the DP1 group |
+| Power | DC power jack, 9 V to 19 V, 5.5 x 2.5 mm plug |
+| Dimensions | 90.5 x 103 mm |
+
+See [Display](./display.md#v2-1-0) for the DP1 and DP0 display interfaces.
+
+#### Power and Controls
+
+- **Power input.** Connect a 9 V to 19 V DC adapter (5.5 x 2.5 mm plug) to the DC power jack.
+- **USB Type-C.** Used for system burning and data communication; connect a USB data cable to this port for [flashing an OS image](/core-3588e/getting-started/install-os).
+
+See the [Waveshare JETSON-ORIN-IO-BASE product page](https://www.waveshare.com/jetson-orin-io-base.htm) and its wiki for the full board documentation, connector locations and pinouts. For the Core 3588E V2.1.0 pins, see [V2.1.0 pin assignment](/core-3588e/hardware-usage/connector-pinout/?revision=v2#v2-pin-assignment).
+
+</TabItem>
+</RevisionTabs>
